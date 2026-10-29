@@ -1,4 +1,4 @@
-# ENTSO-E (entso-e)
+# ENTSO-E
 
 <!-- API-EVANGELIST-PROVENANCE:BEGIN -->
 > ### About this repository
@@ -66,159 +66,120 @@
 
 ENTSO-E, the European Network of Transmission System Operators for Electricity, operates the Transparency Platform - the central publication point for pan-European electricity market data under EU Regulation 543/2013. Its free RESTful API returns day-ahead prices, system load, generation, balancing, and cross-border transmission data for every European bidding zone and control area as IEC 62325 XML market documents, selected by coded documentType and processType parameters against a single endpoint.
 
-**APIs.json:** [https://raw.githubusercontent.com/api-evangelist/entso-e/refs/heads/main/apis.yml](https://raw.githubusercontent.com/api-evangelist/entso-e/refs/heads/main/apis.yml)
+**Areas:** Electricity · Energy · Energy Markets · Day-Ahead Prices · Balancing · Transmission · Grid Data · Europe
 
-## Access Model
+## ENTSO-E on APIs.io
 
-The Transparency Platform web API is free, but gated behind registration: create an account on [transparency.entsoe.eu](https://transparency.entsoe.eu/), email transparency@entsoe.eu with "Restful API access" in the subject line, and once granted, generate a personal token under My Account Settings. The token travels as the `securityToken` query parameter on GET requests (or the `SECURITY_TOKEN` header on POST). There are no paid tiers - the platform is a regulatory publication mandated by EU Regulation 543/2013 - but requests are limited to 400 per minute per IP address / token (a 10-minute ban follows), standard data items are capped at a one-year range per request, and document-based items at 100 documents per request (200 for outages, pageable via `offset` up to 4,900).
+Everything profiled for ENTSO-E is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/entso-e/](https://apis.io/providers/entso-e/)** — or go straight to one of the APIs or properties below.
 
-## Interface Model
+### APIs (1)
 
-This is deliberately not a resource-per-path REST API. Everything is one endpoint - `https://web-api.tp.entsoe.eu/api` - and the data item is selected by coded query parameters drawn from the IEC 62325 / ENTSO-E EDI code lists: `documentType` (A44 = day-ahead price document, A65 = system total load, A75 = actual generation per type, A85 = imbalance prices, A11 = physical flows, ...), `processType` (A01 = day ahead, A16 = realised, ...), `psrType` (production types B01-B24), `businessType`, and domain parameters (`in_Domain`, `out_Domain`, `outBiddingZone_Domain`, `controlArea_Domain`) populated with EIC area codes such as `10YCZ-CEPS-----N`. Time windows are `periodStart`/`periodEnd` in `yyyyMMddHHmm` UTC. Responses are XML market documents per the IEC 62325-451 standards - `Publication_MarketDocument` (prices, flows, capacities), `GL_MarketDocument` (load, generation), `Balancing_MarketDocument` - with a few items (imbalance prices/volumes, outages) delivered as ZIP archives of XML. Rejections and empty results come back as an `Acknowledgement_MarketDocument` (Reason code 999 = no matching data). The OpenAPI in this repository models that single-endpoint, parameter-driven contract honestly rather than inventing REST paths.
+- [ENTSO-E Market Data Query API](https://apis.io/apis/entso-e/entso-e-market-data-query-api/) — Single query endpoint for every Transparency Platform data item. The documentType, processType, and domain parameters select the dataset.
 
-## Tags
+### Published properties
 
-- Electricity
-- Energy
-- Energy Markets
-- Day-Ahead Prices
-- Balancing
-- Transmission
-- Grid Data
-- Europe
+Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
 
-## Timestamps
+#### Agentic access (1)
 
-- **Created:** 2026-07-11
-- **Modified:** 2026-07-11
+Which operations an agent can call, which act, and which need a human in the loop.
 
-## APIs
+- [Entso E Agentic Access](https://apis.io/agentic-access/entso-e/entso-e-agentic-access/)
 
-### ENTSO-E Day-Ahead Prices API
+#### Collections (2)
 
-Wholesale day-ahead electricity prices (Transparency Regulation article 12.1.D) for every European bidding zone, per market time unit in currency per MWh - the reference price behind consumer kWh rates and dynamic tariffs. Query with documentType=A44 and the bidding zone EIC code in both in_Domain and out_Domain; up to one year per request, returned as a Publication_MarketDocument.
+Postman and Open Collection request collections.
 
-- **Human URL:** [https://documenter.getpostman.com/view/7009892/2s93JtP3F6](https://documenter.getpostman.com/view/7009892/2s93JtP3F6)
-- **Base URL:** `https://web-api.tp.entsoe.eu/api`
+- [ENTSO-E Transparency Platform RESTful API](https://apis.io/collections/entso-e/open-entso-e/)
+- [ENTSO-E Transparency Platform RESTful Market Data Query API](https://apis.io/collections/entso-e/open-entso-e-market-data-query-api/)
 
-#### Tags
+#### Security (2)
 
-- Day-Ahead Prices
-- Electricity Prices
-- Spot Prices
-- Energy Markets
-- kWh Rates
+Authentication, trust centre, and vulnerability disclosure.
 
-#### Properties
+- [Entso E Authentication](https://apis.io/security/entso-e/entso-e-authentication/)
+- [Entso E Domain Security](https://apis.io/security/entso-e/entso-e-domain-security/)
 
-- [Documentation](https://transparencyplatform.zendesk.com/hc/en-us)
-- [API Reference](https://documenter.getpostman.com/view/7009892/2s93JtP3F6)
-- [OpenAPI](openapi/entso-e-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/entso-e.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/entso-e.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
+#### Plans and pricing (2)
 
-### ENTSO-E Load API
+Published plans, tiers and prices.
 
-Actual system total load and day-ahead, week-ahead, month-ahead, and year-ahead load forecasts per bidding zone (articles 6.1.A-6.1.E). Query with documentType=A65, processType A16 (realised) or A01/A31/A32/A33 (forecasts), and outBiddingZone_Domain; returned as a GL_MarketDocument per market time unit.
+- [Entso E Plans Pricing](https://apis.io/plans/entso-e/entso-e-plans-pricing/)
+- [Plans](https://apis.io/plans/entso-e/plans/)
 
-- **Human URL:** [https://documenter.getpostman.com/view/7009892/2s93JtP3F6](https://documenter.getpostman.com/view/7009892/2s93JtP3F6)
-- **Base URL:** `https://web-api.tp.entsoe.eu/api`
+#### Rate limits (2)
 
-#### Tags
+Published request limits.
 
-- Electricity Load
-- Demand
-- Forecasts
-- Consumption
+- [Entso E Rate Limits](https://apis.io/rate-limits/entso-e/entso-e-rate-limits/)
+- [Rate Limits](https://apis.io/rate-limits/entso-e/rate-limits/)
 
-#### Properties
+#### FinOps (2)
 
-- [Documentation](https://transparencyplatform.zendesk.com/hc/en-us)
-- [API Reference](https://documenter.getpostman.com/view/7009892/2s93JtP3F6)
-- [OpenAPI](openapi/entso-e-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/entso-e.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/entso-e.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
+What the API costs to run, by operation.
 
-### ENTSO-E Generation API
+- [Entso E Finops](https://apis.io/finops/entso-e/entso-e-finops/)
+- [Finops](https://apis.io/finops/entso-e/finops/)
 
-Actual generation per production type (documentType=A75, processType=A16) and per generation unit (A73), day-ahead generation forecasts (A71), wind and solar forecasts (A69), installed capacity per type (A68) and per unit, and water reservoir filling levels (A72) - filterable by psrType across production types from nuclear (B14) to solar (B16) and onshore wind (B19).
+## Where to find this API
 
-- **Human URL:** [https://documenter.getpostman.com/view/7009892/2s93JtP3F6](https://documenter.getpostman.com/view/7009892/2s93JtP3F6)
-- **Base URL:** `https://web-api.tp.entsoe.eu/api`
+Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
 
-#### Tags
-
-- Electricity Generation
-- Renewables
-- Wind
-- Solar
-- Installed Capacity
-
-#### Properties
-
-- [Documentation](https://transparencyplatform.zendesk.com/hc/en-us)
-- [API Reference](https://documenter.getpostman.com/view/7009892/2s93JtP3F6)
-- [OpenAPI](openapi/entso-e-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/entso-e.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/entso-e.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
-
-### ENTSO-E Balancing API
-
-Balancing market data per control area (articles 17.1.B-17.1.J) - contracted balancing reserves and their prices (documentType A81/A89), accepted aggregated offers (A82), activated balancing energy and prices (A83/A84), imbalance prices (A85) and total imbalance volumes (A86, both delivered as ZIP of XML), cross-border balancing (A88), and procured balancing capacity (A15) - filterable by reserve type (FCR, aFRR, mFRR, RR) via businessType and processType.
-
-- **Human URL:** [https://documenter.getpostman.com/view/7009892/2s93JtP3F6](https://documenter.getpostman.com/view/7009892/2s93JtP3F6)
-- **Base URL:** `https://web-api.tp.entsoe.eu/api`
-
-#### Tags
-
-- Balancing
-- Balancing Data
-- Imbalance Prices
-- Reserves
-- Grid Frequency
-
-#### Properties
-
-- [Documentation](https://transparencyplatform.zendesk.com/hc/en-us)
-- [API Reference](https://documenter.getpostman.com/view/7009892/2s93JtP3F6)
-- [OpenAPI](openapi/entso-e-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/entso-e.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/entso-e.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
-
-### ENTSO-E Transmission API
-
-Cross-border physical flows between areas (documentType=A11, one direction per request), forecasted transfer capacities at daily through yearly horizons (A61 with contract_MarketAgreement.Type A01-A04), day-ahead commercial schedules (A09), offered and allocated capacity, and net positions - keyed by in_Domain/out_Domain EIC border pairs.
-
-- **Human URL:** [https://documenter.getpostman.com/view/7009892/2s93JtP3F6](https://documenter.getpostman.com/view/7009892/2s93JtP3F6)
-- **Base URL:** `https://web-api.tp.entsoe.eu/api`
-
-#### Tags
-
-- Transmission
-- Cross-Border Flows
-- Transfer Capacity
-- Interconnectors
-
-#### Properties
-
-- [Documentation](https://transparencyplatform.zendesk.com/hc/en-us)
-- [API Reference](https://documenter.getpostman.com/view/7009892/2s93JtP3F6)
-- [OpenAPI](openapi/entso-e-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/entso-e.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/entso-e.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
-
-## Common Properties
-
-- [LinkedIn](https://www.linkedin.com/company/entso-e)
 - [Website](https://www.entsoe.eu/)
-- [Portal](https://transparency.entsoe.eu/)
 - [Documentation](https://transparencyplatform.zendesk.com/hc/en-us)
-- [Plans](plans/entso-e-plans-pricing.yml)
-- [Rate Limits](rate-limits/entso-e-rate-limits.yml)
-- [Fin Ops](finops/entso-e-finops.yml)
 - [Blog](https://www.entsoe.eu/news/)
+- [Terms of service](https://transparency.entsoe.eu/content/static_content/Static%20content/web%20api/Guide.html)
+- [GitHub](https://github.com/EnergieID/entsoe-py)
 
-## Maintainers
+## API Evangelist rating
 
-**FN:** Kin Lane
-**Email:** kin@apievangelist.com
+**Kin Score 32.5** — thin · rubric 0.24.0 · scored 2026-10-17
+
+| Facet | Score |
+|---|---|
+| Discoverability | 66.1 |
+| Contract quality | 49.6 |
+| Contract governance | 0.0 |
+| Operational transparency | 10.5 |
+| Developer ergonomics | 41.7 |
+| Access clarity | 23.7 |
+
+**Agent readiness 28.7** — agent-ready
+
+| Agent-readiness dimension | Result |
+|---|---|
+| Spec Presence | yes |
+| Agentic Access | derived (partial credit) |
+| Reversibility Documented | — |
+| MCP Server | — |
+| Auth Clarity | bearer (partial credit) |
+| Idempotency | — |
+| Error Semantics | verified |
+| OpenAPI Examples | verified |
+| Rate Limit Signal | derived (partial credit) |
+| Event Surface Described | — |
+| Agent Skills | — |
+| Well Known Catalog | — |
+| Consent Identity | — |
+| Agent Card | — |
+| Dry Run Mode | — |
+| Delegated Identity | — |
+| Protected Resource Metadata | — |
+| Dynamic Client Registration | — |
+| Agentic Commerce | — |
+
+**Regulatory alignment 11.5** — Energy & Utilities
+
+The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/entso-e/](https://apis.io/providers/entso-e/).
+
+## How this profile is made
+
+API Evangelist profiles a company's public API surface the way a developer would find it: the website, developer portal and documentation, the specifications it publishes, its public repositories, and its pricing, status and changelog pages. From that it derives the properties above — contracts split per API, workflows, schemas, collections, governance rules, plans and rate limits — and scores them against the published [Kin Score rubric](https://github.com/api-evangelist/kin-score).
+
+The artifacts are published on [APIs.io](https://apis.io), not in this repository. This repository is the public record for ENTSO-E: the place to say something is wrong, missing or out of date, and to ask for a re-score or a removal.
+
+## Open an issue
+
+- **Something about this listing** — a wrong description, a missing API, a stale artifact or a question about the rating: [open an issue on this repository](https://github.com/api-evangelist/entso-e/issues/new).
+- **A new API, or one that is not in the catalog yet** — [submit it on APIs.io](https://apis.io/add/).
+- **Anything else** — [the APIs.io inbox](https://github.com/api-search/inbox/issues/new) or [info@apievangelist.com](mailto:info@apievangelist.com).
