@@ -84,7 +84,20 @@ Each property below is a page on APIs.io carrying the machine-readable artifact 
 
 Which operations an agent can call, which act, and which need a human in the loop.
 
-- [Entso E Agentic Access](https://apis.io/agentic-access/entso-e/entso-e-agentic-access/)
+- [ENTSO-E Agentic Access](https://apis.io/agentic-access/entso-e/entso-e-agentic-access/)
+
+#### JSON Schema (2)
+
+The data models the API reads and writes.
+
+- [MarketDocument](https://apis.io/schemas/entso-e/entso-e-market-document/)
+- [StatusRequestMarketDocument](https://apis.io/schemas/entso-e/entso-e-status-request-market-document/)
+
+#### JSON-LD (1)
+
+Linked-data contexts for the provider's vocabulary.
+
+- [Entso E Context](https://apis.io/jsonld/entso-e/entso-e-context/)
 
 #### Collections (2)
 
@@ -93,32 +106,44 @@ Postman and Open Collection request collections.
 - [ENTSO-E Transparency Platform RESTful API](https://apis.io/collections/entso-e/open-entso-e/)
 - [ENTSO-E Transparency Platform RESTful Market Data Query API](https://apis.io/collections/entso-e/open-entso-e-market-data-query-api/)
 
+#### Overlays (1)
+
+OpenAPI overlays, including conversational phrasing for each operation.
+
+- [ENTSO-E Market Data Query Api Phrasing Overlay](https://apis.io/overlays/entso-e/entso-e-market-data-query-api-phrasing-overlay/)
+
+#### Governance rules (1)
+
+Spectral rulesets for the provider's contracts.
+
+- [ENTSO-E API Rules](https://apis.io/rules/entso-e/entso-e-rules/)
+
 #### Security (2)
 
 Authentication, trust centre, and vulnerability disclosure.
 
-- [Entso E Authentication](https://apis.io/security/entso-e/entso-e-authentication/)
-- [Entso E Domain Security](https://apis.io/security/entso-e/entso-e-domain-security/)
+- [ENTSO-E Authentication](https://apis.io/security/entso-e/entso-e-authentication/)
+- [ENTSO-E Domain Security](https://apis.io/security/entso-e/entso-e-domain-security/)
 
 #### Plans and pricing (2)
 
 Published plans, tiers and prices.
 
-- [Entso E Plans Pricing](https://apis.io/plans/entso-e/entso-e-plans-pricing/)
+- [ENTSO-E Plans Pricing](https://apis.io/plans/entso-e/entso-e-plans-pricing/)
 - [Plans](https://apis.io/plans/entso-e/plans/)
 
 #### Rate limits (2)
 
 Published request limits.
 
-- [Entso E Rate Limits](https://apis.io/rate-limits/entso-e/entso-e-rate-limits/)
+- [ENTSO-E Rate Limits](https://apis.io/rate-limits/entso-e/entso-e-rate-limits/)
 - [Rate Limits](https://apis.io/rate-limits/entso-e/rate-limits/)
 
 #### FinOps (2)
 
 What the API costs to run, by operation.
 
-- [Entso E Finops](https://apis.io/finops/entso-e/entso-e-finops/)
+- [ENTSO-E Finops](https://apis.io/finops/entso-e/entso-e-finops/)
 - [Finops](https://apis.io/finops/entso-e/finops/)
 
 ## Where to find this API
@@ -129,31 +154,32 @@ Links to the company's own pages. This repository publishes no copy of their spe
 - [Documentation](https://transparencyplatform.zendesk.com/hc/en-us)
 - [Blog](https://www.entsoe.eu/news/)
 - [Terms of service](https://transparency.entsoe.eu/content/static_content/Static%20content/web%20api/Guide.html)
+- [Privacy policy](https://www.entsoe.eu/website/privacy-policy)
 - [GitHub](https://github.com/EnergieID/entsoe-py)
 
 ## API Evangelist rating
 
-**Kin Score 32.5** — thin · rubric 0.24.0 · scored 2026-10-17
+**Kin Score 34.8** — thin · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
 | Discoverability | 66.1 |
-| Contract quality | 49.6 |
-| Contract governance | 0.0 |
-| Operational transparency | 10.5 |
+| Contract quality | 55.3 |
+| Contract governance | 13.6 |
+| Operational transparency | 11.9 |
 | Developer ergonomics | 41.7 |
-| Access clarity | 23.7 |
+| Access clarity | 19.1 |
 
-**Agent readiness 28.7** — agent-ready
+**Agent readiness 34.0** — agent-ready
 
 | Agent-readiness dimension | Result |
 |---|---|
 | Spec Presence | yes |
 | Agentic Access | derived (partial credit) |
-| Reversibility Documented | — |
+| Reversibility Documented | na |
 | MCP Server | — |
 | Auth Clarity | bearer (partial credit) |
-| Idempotency | — |
+| Idempotency | na |
 | Error Semantics | verified |
 | OpenAPI Examples | verified |
 | Rate Limit Signal | derived (partial credit) |
@@ -162,13 +188,20 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Well Known Catalog | — |
 | Consent Identity | — |
 | Agent Card | — |
-| Dry Run Mode | — |
+| Dry Run Mode | na |
 | Delegated Identity | — |
 | Protected Resource Metadata | — |
 | Dynamic Client Registration | — |
 | Agentic Commerce | — |
+| Pagination Ratio | na |
+| Operation Distinctiveness | distinct |
+| MCP Tool Quality | na |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | na |
+| Unattended Agent Grants | na |
 
-**Regulatory alignment 11.5** — Energy & Utilities
+**Regulatory alignment 6.6** — Energy & Utilities
 
 The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/entso-e/](https://apis.io/providers/entso-e/).
 
